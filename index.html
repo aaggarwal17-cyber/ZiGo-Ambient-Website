@@ -3,502 +3,360 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZiGo AmbientCare Systems — Human + Tech = Care</title>
+  <title>ZiGo AmbientCare Systems — Build Tech to Disappear.</title>
+  <meta name="description" content="ZiGo AmbientCare Systems designs human-assistive B2B ambient technology—SourceSense, ShelfSense, CareSense, and MemorySense—built without heavy engineering complexity." />
+
+  <!-- ========================================================= -->
+  <!-- 1. GOOGLE ANALYTICS (GA4) — Replace G-XXXXXXXXXX with ID  -->
+  <!-- ========================================================= -->
+  <script async src="https://googletagmanager.com"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- ========================================================= -->
+  <!-- 2. META PIXEL — Replace YOUR_PIXEL_ID with your Pixel ID  -->
+  <!-- ========================================================= -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://facebook.net');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://facebook.com" />
+  </noscript>
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #00d8ff;
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-light: #1a2234;
+      --text: #f3f5f8;
+      --muted: #9aa5b8;
       --accent: #38bdf8;
-      --emerald: #34d399;
-      --amber: #fbbf24;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #10b981;
+      --border: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.65; }
-    a { text-decoration: none; color: inherit; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-    /* Top Watch-Style Live Countdown Bar */
-    .top-bar {
-      background: linear-gradient(90deg, #071936, #0f294a);
-      border-bottom: 1px solid rgba(0, 216, 255, 0.35);
-      color: #f8fafc;
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .watch-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-    .watch-unit {
-      background: #061024;
-      border: 1px solid rgba(0, 216, 255, 0.45);
-      color: #00d8ff;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .watch-unit small {
-      color: #94a3b8;
-      font-size: 10px;
-      margin-left: 2px;
-      font-weight: 700;
-    }
-
-    /* Sticky Unified Header */
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: #ffffff; }
-    .brand-title span { color: var(--cyan); }
-    .brand-sub { font-size: 10.5px; color: var(--cyan); font-weight: 700; letter-spacing: 1px; display: block; margin-top: -2px; text-transform: uppercase; }
-    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; font-weight: 600; color: #cbd5e1; }
-    .nav-links a:hover { color: var(--cyan); }
-
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 14px var(--accent);
+    }
+    .brand-tagline {
+      font-size: 0.78rem; font-weight: 400; color: var(--muted);
+      margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+    nav { display: flex; align-items: center; gap: 28px; font-size: 0.92rem; color: var(--muted); }
+    nav a:hover { color: var(--text); }
     .btn-primary {
-      background: var(--cyan);
-      color: #06142e;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 13.5px;
-      border: none;
-      cursor: pointer;
+      background: var(--accent); color: #06101c; font-weight: 600;
+      padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;
       transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-block; border: none; cursor: pointer;
     }
     .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
+      border: 1px solid var(--border); color: var(--text); font-weight: 500;
+      padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;
+      background: var(--surface); display: inline-block;
     }
-    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .btn-outline:hover { border-color: var(--accent); }
 
-    /* Clean Hero Section */
-    .hero {
-      padding: 62px 0 54px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
+    /* Sections */
+    section { padding: 84px 0; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem;
+      color: var(--accent); font-weight: 600; margin-bottom: 12px;
     }
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 216, 255, 0.12);
-      border: 1px solid rgba(0, 216, 255, 0.35);
-      color: var(--cyan);
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4.5vw, 44px);
-      font-weight: 800;
-      line-height: 1.2;
-      max-width: 860px;
-      margin: 0 auto 18px;
-      letter-spacing: -0.4px;
-    }
-    .hero h1 span { color: var(--cyan); }
-    .hero-lead {
-      font-size: clamp(15.5px, 2vw, 18.5px);
-      color: #e2e8f0;
-      max-width: 820px;
-      margin: 0 auto 14px;
-      font-weight: 500;
-    }
-    .hero-sub {
-      font-size: clamp(14px, 1.8vw, 16px);
-      color: var(--muted);
-      max-width: 800px;
-      margin: 0 auto 30px;
-    }
-    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1.18; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.25; font-weight: 700; margin-bottom: 16px; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 720px; margin-top: 18px; }
 
-    /* 3 Pillars Strip */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      max-width: 960px;
-      margin: 0 auto;
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 40px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px;
+      transition: border-color 0.2s ease;
     }
-    .pillar-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--cyan);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: left;
+    .card:hover { border-color: rgba(56, 189, 248, 0.35); }
+    .pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
     }
-    .pillar-card h3 { font-size: 15.5px; color: var(--cyan); margin-bottom: 5px; }
-    .pillar-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card ul { margin-top: 16px; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+    .card ul li { margin-bottom: 6px; }
 
-    /* Sections & Product Grid */
-    section { padding: 58px 0; border-bottom: 1px solid var(--border); }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
-    .sec-head h2 { font-size: 29px; font-weight: 800; margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
-
-    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .prod-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    /* Footer */
+    footer { padding: 56px 0 36px; color: var(--muted); font-size: 0.9rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 36px; }
+    .footer-title { color: var(--text); font-weight: 600; margin-bottom: 12px; font-size: 0.95rem; }
+    .footer-links li { list-style: none; margin-bottom: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.84rem;
     }
-    .prod-card.featured { border-color: var(--cyan); box-shadow: 0 8px 28px rgba(0, 216, 255, 0.12); }
-    .status-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      width: fit-content;
+    @media (max-width: 768px) {
+      .brand-tagline, nav a:not(.btn-primary) { display: none; }
     }
-    .tag-launch { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
-    .tag-next { background: rgba(251, 191, 36, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
-    .prod-card h3 { font-size: 20px; margin-bottom: 4px; }
-    .prod-tag { font-size: 12.5px; color: var(--cyan); font-weight: 700; margin-bottom: 10px; }
-    .prod-card p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; }
-    .feat-list { list-style: none; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .feat-list li { margin-bottom: 6px; padding-left: 16px; position: relative; }
-    .feat-list li::before { content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 800; }
-
-    /* Forms & Footer */
-    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-    .box-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-    }
-    .box-panel h3 { font-size: 21px; margin-bottom: 8px; }
-    .box-panel p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
-    .form-group input, .form-group select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--cyan); }
-
-    footer { padding: 36px 0; text-align: center; color: var(--muted); font-size: 13px; }
-    .trust-badges { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; color: var(--emerald); font-weight: 700; font-size: 12.5px; }
-    @media (max-width: 680px) { .nav-links a.hide-mob { display: none; } }
   </style>
 </head>
 <body>
 
-  <!-- TOP WATCH-STYLE COUNTDOWN BAR (NO EXACT DATE EXPOSED) -->
-  <div class="top-bar">
-    <span>🚀 ZiGo Sense Series V1 — Launching Soon</span>
-    <div class="watch-strip" aria-label="Product Launch Countdown">
-      <span class="watch-unit"><span id="cd-days">14</span><small>DAYS</small></span> :
-      <span class="watch-unit"><span id="cd-hours">22</span><small>HRS</small></span> :
-      <span class="watch-unit"><span id="cd-mins">44</span><small>MIN</small></span> :
-      <span class="watch-unit"><span id="cd-secs">00</span><small>SEC</small></span>
+<header>
+  <div class="container nav-wrap">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>ZiGo AmbientCare</span>
+      <span class="brand-tagline">Build Tech to Disappear.</span>
+    </div>
+    <nav>
+      <a href="#philosophy">Our Philosophy</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#human-first">Human-First</a>
+      <a href="#contact" class="btn-primary">Request B2B Demo</a>
+    </nav>
+  </div>
+</header>
+<!-- HERO SECTION -->
+<section>
+  <div class="container">
+    <div class="eyebrow">B2B Smart Human-Assistive Ambient Technology</div>
+    <h1>We observe real-world friction.<br>We build technology that disappears.</h1>
+    <p class="lead">
+      ZiGo AmbientCare Systems designs quiet, plug-and-play hardware-software solutions for pharmacies, clinics, commercial facilities, and care spaces—engineered with utmost care and <strong>zero heavy engineering complexity</strong>.
+    </p>
+    <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px;">
+      <a href="#ecosystem" class="btn-primary">Explore the Ecosystem</a>
+      <a href="#contact" class="btn-outline">Schedule a Live Walkthrough</a>
     </div>
   </div>
+</section>
 
-  <!-- SINGLE UNIFIED BRAND HEADER (ZERO REPETITION) -->
-  <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand">
-        <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
-          <path d="M22 6A18 18 0 0 0 6 22" stroke="#00d8ff" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M26 6A18 18 0 0 1 42 22" stroke="#00d8ff" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M6 26A18 18 0 0 0 22 42" stroke="#00d8ff" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M42 26A18 18 0 0 1 26 42" stroke="#00d8ff" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M5 24H14C17 24 18.5 14 21.5 14C24.5 14 25.5 31 28.5 31C31.5 31 32 24 35 24H38" stroke="#00d8ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="40.5" cy="24" r="3" stroke="#00d8ff" stroke-width="3"/>
-        </svg>
-        <div>
-          <span class="brand-title">Zi<span>G</span>o AmbientCare Systems</span>
-          <span class="brand-sub">Human + Tech = Care</span>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#what-we-do" class="hide-mob">What We Do</a>
-        <a href="#products" class="hide-mob">Sense Series</a>
-        <--<a href="#careers" class="hide-mob">Hiring</a>-->
-        <a href="#demo" class="btn-primary">Book Office Demo</a>
-      </nav>
+<!-- PURE B2B THINKER & INNOVATOR PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="eyebrow">How We Think & Build</div>
+    <h2>Thoughtful innovation without heavy engineering.</h2>
+    <p class="lead">
+      Businesses don't fail from a lack of complex software—they struggle with everyday blind spots. We start on the ground, listen to people, and craft solutions that work from the very first minute.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="pill">01 • Observe &amp; Feel</div>
+        <h3>Grounded in Reality</h3>
+        <p>Before writing a single line of code, we stand inside real counters, clinics, and workspaces to feel the exact moment where fatigue, delay, or human error happens.</p>
+      </div>
+      <div class="card">
+        <div class="pill">02 • Innovate with Utmost Care</div>
+        <h3>Designed for Dignity</h3>
+        <p>Every alert, indicator, and workflow is crafted to reduce mental load—giving owners peace of mind and staff complete confidence without intrusive surveillance.</p>
+      </div>
+      <div class="card">
+        <div class="pill">03 • Zero Heavy Engineering</div>
+        <h3>Plug, Power &amp; Operate</h3>
+        <p>No rewiring, no electricians, and no tearing down existing ERP or billing setups. Our ambient nodes install cleanly in minutes and blend into daily operations.</p>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- CLEAN, HIGH-IMPACT HERO SECTION -->
-  <section class="hero" id="what-we-do">
-    <div class="container">
-      <div class="pill-badge">Smart Assistive Hardware • Zero Complex Automation • Zero App Burden</div>
+<!-- 4-PRODUCT AMBIENT ECOSYSTEM (NO V1 LABELS) -->
+<section id="ecosystem">
+  <div class="container">
+    <div class="eyebrow">The ZiGo Ambient Ecosystem</div>
+    <h2>Four focused pillars. One calm standard.</h2>
+    <p class="lead">Each system solves a specific physical-world blind spot independently—or works together as a unified ambient layer.</p>
 
-      <h1>What We Do: <span>The ZiGo Sense Series</span></h1>
+    <div class="grid-2">
+      <div class="card">
+        <div class="pill">Connected to Power</div>
+        <h3>ZiGo SourceSense</h3>
+        <p>Real-time AC mains, inverter, and generator source intelligence. Plugs directly into any standard wall socket—no electrician or panel rewiring required—to keep facilities aware of power transitions and backup health.</p>
+        <ul>
+          <li>Instant Grid / Inverter / Blackout state detection</li>
+          <li>Zero-wiring plug-and-play installation</li>
+          <li>Built-in local &amp; cloud status visibility</li>
+        </ul>
+      </div>
 
-      <p class="hero-lead">
-        “We manufacture smart assistive hardware—the <strong>ZiGo Sense Series</strong>. Our devices sense real-world situations, inform you instantly without heavy setup or apps, and empower you to take the right action.”
+      <div class="card">
+        <div class="pill">Connected to Information &amp; Location</div>
+        <h3>ZiGo ShelfSense</h3>
+        <p>Ambient pick-to-light guidance and batch safety for pharmacies, retail counters, and stores. Works alongside existing billing software via simple CSV sync—lighting up the exact rack location while enforcing expiry and strength checks.</p>
+        <ul>
+          <li>Instant visual rack guidance for faster counter service</li>
+          <li>Prominent expired-batch &amp; look-alike strength protection</li>
+          <li>Zero disruption to existing ERP/billing workflows</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="pill">Connected to Caregivers</div>
+        <h3>ZiGo CareSense</h3>
+        <p>Non-intrusive ambient reassurance for senior living and care spaces. Designed without cameras or wearables to preserve personal privacy while keeping families and caregivers quietly informed.</p>
+        <ul>
+          <li>100% camera-free, dignity-first ambient sensing</li>
+          <li>Calm daily wellness &amp; routine continuity signals</li>
+          <li>Zero burden on elders or care staff</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="pill">Connected to Yourself</div>
+        <h3>ZiGo MemorySense</h3>
+        <p>Private, structured personal and operational recall—helping individuals and teams keep critical records, prescription validations, and physical item locations organized and verifiable.</p>
+        <ul>
+          <li>Structured validation &amp; recall workflows</li>
+          <li>Privacy-first architecture with clear human control</li>
+          <li>Built for everyday clarity and zero clutter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- HUMAN-FIRST & ZERO EMPLOYMENT IMPACT -->
+<section id="human-first">
+  <div class="container">
+    <div class="card" style="background: linear-gradient(135deg, #121826 0%, #162235 100%); border-color: rgba(16, 185, 129, 0.3);">
+      <div class="pill" style="background: rgba(16, 185, 129, 0.14); color: var(--emerald);">Our Core Commitment</div>
+      <h2>Human-First Approach &bull; Zero Employment Impact</h2>
+      <p class="lead" style="margin-top: 12px;">
+        At ZiGo AmbientCare Systems, technology exists strictly to <strong>empower people—never to replace them</strong>. Every product we build is engineered to protect staff from burnout, eliminate avoidable mistakes, and help existing teams perform at their best.
       </p>
-      <p class="hero-sub">
-        Instead of complex automation that takes over or requires heavy infrastructure, our Sense Series—<strong>ShelfSense, SourceSense, CareSense, and MemorySense</strong>—acts as a real-time sixth sense for retail stores, power systems, families, and personal memory.
-      </p>
+    </div>
+  </div>
+</section>
 
-      <div class="hero-actions">
-        <a href="#demo" class="btn-primary">Book Live Office Demo</a>
-        <a href="#products" class="btn-outline">Explore Sense Series</a>
+<!-- B2B INQUIRY / DEMO REQUEST -->
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">Partner With Us</div>
+    <h2>Bring ambient clarity to your workspace.</h2>
+    <p class="lead">Connect directly with our founding team for B2B pilots, pharmacy deployments, or distribution partnerships.</p>
+
+    <div class="grid-2" style="margin-top: 32px;">
+      <div class="card">
+        <h3>Direct Office &amp; Support</h3>
+        <p style="margin-top: 10px;">
+          <strong>ZiGo AmbientCare Systems</strong><br>
+          #538, 5th Floor, CCC, Block D-E,<br>
+          W VIP Road, Zirakpur, Punjab 140603
+        </p>
+        <p style="margin-top: 16px;">
+          <strong>Email:</strong> <a href="mailto:support@zigoambient.in" style="color: var(--accent);">support@zigoambient.in</a><br>
+          <strong>Phone / WhatsApp:</strong> <a href="tel:+917406677730" style="color: var(--accent);">+91 74066 77730</a>
+        </p>
       </div>
 
-      <div class="pillars">
-        <div class="pillar-card">
-          <h3>1. We Sense</h3>
-          <p>Calm, plug-and-play hardware sensors that quietly observe real-world conditions with zero wiring or disruption.</p>
-        </div>
-        <div class="pillar-card">
-          <h3>2. We Inform Instantly</h3>
-          <p>Clear, honest real-time alerts and exact clock metrics—no forced app downloads, no fake estimates, no clutter.</p>
-        </div>
-        <div class="pillar-card">
-          <h3>3. You Think &amp; Decide</h3>
-          <p>Zero decision pressure and zero employment impact. Human judgment always stays 100% in command.</p>
-        </div>
+      <div class="card">
+        <h3>Quick B2B Demo Request</h3>
+        <form action="mailto:support@zigoambient.in" method="post" enctype="text/plain" style="margin-top: 14px; display: grid; gap: 12px;">
+          <input type="text" name="Name" placeholder="Your Name & Business / Pharmacy Name" required
+                 style="padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);" />
+          <input type="tel" name="Phone" placeholder="Phone / WhatsApp Number" required
+                 style="padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);" />
+          <select name="Interest"
+                  style="padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);">
+            <option value="ShelfSense">ZiGo ShelfSense (Pharmacy / Retail Store)</option>
+            <option value="SourceSense">ZiGo SourceSense (Power Intelligence)</option>
+            <option value="CareSense">ZiGo CareSense (Care &amp; Senior Living)</option>
+            <option value="MemorySense">ZiGo MemorySense</option>
+            <option value="B2B Partnership">B2B Distribution / Pilot Partnership</option>
+          </select>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">Request Live Walkthrough</button>
+        </form>
       </div>
     </div>
-  </section>
-  <!-- SENSE SERIES PRODUCTS -->
-  <section id="products">
-    <div class="container">
-      <div class="sec-head">
-        <h2>The ZiGo Sense Series</h2>
-        <p>Built with complete honesty, care, and a Human-First approach—empowering people without replacing them.</p>
+  </div>
+</section>
+
+<!-- FOOTER (NO HIRING SECTION) -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">ZiGo AmbientCare Systems</div>
+        <p>Build Tech to Disappear.<br>Human-assistive B2B ambient systems designed with care in Zirakpur, Punjab.</p>
       </div>
-
-      <div class="prod-grid">
-        <!-- Product 1: SourceSense -->
-        <div class="prod-card featured">
-          <div>
-            <span class="status-tag tag-launch">V1 Release • Coming Soon</span>
-            <h3>ZiGo SourceSense V1</h3>
-            <div class="prod-tag">Real-Time Sixth Sense for Power Systems</div>
-            <p>Plug into any 230V socket—no electrician needed. Know instantly whether Grid Mains, costly DG Genset, or Inverter backup is running.</p>
-            <ul class="feat-list">
-              <li>Live OLED + Mobile PWA + Free Telegram Alerts</li>
-              <li>Exact clock runtime hours (Zero bill estimates)</li>
-              <li>Zero-box-opening Wi-Fi setup &amp; Remote OTA</li>
-            </ul>
-          </div>
-          <a href="#demo" class="btn-primary" style="text-align:center;">Book SourceSense Demo</a>
-        </div>
-
-        <!-- Product 2: ShelfSense -->
-        <div class="prod-card featured">
-          <div>
-            <span class="status-tag tag-launch">V1 Release • Coming Soon</span>
-            <h3>ZiGo ShelfSense V1</h3>
-            <div class="prod-tag">Universal Store Digital Memory &amp; Pick-to-Light</div>
-            <p>No ERP integration. No electrician. No downtime. Guide counter staff to the exact rack &amp; box in seconds via Voice, Text, or Scan.</p>
-            <ul class="feat-list">
-              <li>Blinking Pick-to-Light Rack Nodes</li>
-              <li>Expiry, low-stock &amp; 4-eyes safety gate checks</li>
-              <li>100% staff empowerment (Zero job replacement)</li>
-            </ul>
-          </div>
-          <a href="#demo" class="btn-primary" style="text-align:center;">Book ShelfSense Demo</a>
-        </div>
-
-        <!-- Product 3: CareSense -->
-        <div class="prod-card">
-          <div>
-            <span class="status-tag tag-next">Next in Pipeline</span>
-            <h3>ZiGo CareSense V1</h3>
-            <div class="prod-tag">Real-Time Sixth Sense for Families</div>
-            <p>Calm, dignified daily wellness check-ins and instant family peace-of-mind alerts—without intrusive cameras or wearables.</p>
-            <ul class="feat-list">
-              <li>Privacy-first ambient presence sensing</li>
-              <li>Instant Telegram family check-in notifications</li>
-              <li>Simple one-touch reassurance for elders</li>
-            </ul>
-          </div>
-          <a href="#demo" class="btn-outline" style="text-align:center;">Request Early Preview</a>
-        </div>
-
-        <!-- Product 4: MemorySense -->
-        <div class="prod-card">
-          <div>
-            <span class="status-tag tag-next">Next in Pipeline</span>
-            <h3>ZiGo MemorySense V1</h3>
-            <div class="prod-tag">Real-Time Sixth Sense for Personal Memory</div>
-            <p>Your private, offline-first personal recall companion for everyday essentials, keys, documents, and spoken reminders.</p>
-            <ul class="feat-list">
-              <li>100% private local storage (Zero cloud snooping)</li>
-              <li>Instant voice &amp; visual item recall</li>
-              <li>Built for everyday calm &amp; mental clarity</li>
-            </ul>
-          </div>
-          <a href="#demo" class="btn-outline" style="text-align:center;">Request Early Preview</a>
-        </div>
+      <div>
+        <div class="footer-title">Solutions</div>
+        <ul class="footer-links">
+          <li><a href="#ecosystem">ZiGo SourceSense</a></li>
+          <li><a href="#ecosystem">ZiGo ShelfSense</a></li>
+          <li><a href="#ecosystem">ZiGo CareSense</a></li>
+          <li><a href="#ecosystem">ZiGo MemorySense</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Principles</div>
+        <ul class="footer-links">
+          <li><a href="#philosophy">Observe &amp; Feel</a></li>
+          <li><a href="#philosophy">Zero Heavy Engineering</a></li>
+          <li><a href="#human-first">Human-First &amp; Zero Employment Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="mailto:support@zigoambient.in">support@zigoambient.in</a></li>
+          <li><a href="tel:+917406677730">+91 74066 77730</a></li>
+          <li>Zirakpur, Mohali (Punjab)</li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- BOOK OFFICE DEMO & IMMEDIATE HIRING -->
-  <section id="demo">
-    <div class="container">
-      <div class="split-grid">
-        <!-- Office Demo Booking -->
-        <div class="box-panel">
-          <span class="status-tag tag-launch">Live Hands-On Experience</span>
-          <h3>Book an In-Office Live Demo</h3>
-          <p>Experience <strong>SourceSense V1</strong> and <strong>ShelfSense V1</strong> live at our office ahead of our upcoming V1 release.</p>
-          <form onsubmit="submitDemo(event)">
-            <div class="form-group">
-              <label>Your Full Name *</label>
-              <input type="text" id="demoName" placeholder="e.g. Rajesh Sharma" required />
-            </div>
-            <div class="form-group">
-              <label>Phone / WhatsApp Number *</label>
-              <input type="tel" id="demoPhone" placeholder="+91-98XXXXXXXX" required />
-            </div>
-            <div class="form-group">
-              <label>Product of Interest *</label>
-              <select id="demoProduct">
-                <option value="SourceSense V1 (Power Monitoring)">SourceSense V1 (Homes / Societies / Offices)</option>
-                <option value="ShelfSense V1 (Pick-to-Light Store)">ShelfSense V1 (Pharmacies &amp; Retail Counters)</option>
-                <option value="Both SourceSense & ShelfSense">Both SourceSense V1 &amp; ShelfSense V1</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Preferred Visit Date</label>
-              <input type="date" id="demoDate" />
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%;">Confirm Office Demo Request</button>
-            <p id="demoMsg" style="color:var(--emerald); font-weight:700; margin-top:10px; display:none;"></p>
-          </form>
-        </div>
-
-        <!-- Immediate Hiring: Digital Marketing 
-        <div class="box-panel" id="careers">
-          <span class="status-tag tag-next">Immediate Hiring • Join Our Founding Team</span>
-          <h3>Digital Marketing &amp; Growth Specialist</h3>
-          <p>We are hiring immediately for our upcoming <strong>ZiGo Sense Series V1</strong> launch. Help us tell honest, human-first product stories across Reels, YouTube, Meta &amp; Local B2B.</p>
-          <ul class="feat-list" style="margin-bottom:18px;">
-            <li>Own short-form product demo videos, Meta/Google lead ads &amp; pharmacy/RWA outreach</li>
-            <li>Work directly with the founding product team</li>
-            <li>Immediate joining • Performance-driven growth role</li>
-          </ul>
-          <form onsubmit="submitHire(event)">
-            <div class="form-group">
-              <label>Candidate Name *</label>
-              <input type="text" id="hireName" placeholder="Your Full Name" required />
-            </div>
-            <div class="form-group">
-              <label>Phone / WhatsApp *</label>
-              <input type="tel" id="hirePhone" placeholder="+91-98XXXXXXXX" required />
-            </div>
-            <div class="form-group">
-              <label>Portfolio / Instagram / LinkedIn Link (Optional)</label>
-              <input type="text" id="hireLink" placeholder="https://..." />
-            </div>
-            <button type="submit" class="btn-outline" style="width:100%; border-color:var(--cyan); color:var(--cyan);">Apply for Immediate Interview</button>
-            <p id="hireMsg" style="color:var(--emerald); font-weight:700; margin-top:10px; display:none;"></p>
-          </form>
-        </div>
-      </div>
-      </div-->
-  </section>
-
-  <footer>
-    <div class="container">
-      <div class="trust-badges">
-        <span>✓ MSME Registered</span>
-        <span>✓ GST Compliant</span>
-        <span>✓ Human-First Approach</span>
-        <span>✓ Zero Employment Impact</span>
-      </div>
-      <p style="color:#cbd5e1; font-weight:600; margin-bottom:4px;">ZiGo AmbientCare Systems — Human + Tech = Care</p>
-      <p>Official Domain: <strong>zigoambient.in</strong> • ZiGo Sense Series V1 — Launching Soon</p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ZiGo AmbientCare Systems. All rights reserved.</span>
+      <span>Human-First Technology &bull; Build Tech to Disappear.</span>
     </div>
-  </footer>
-
-  <script>
-    // Live Watch-Style Countdown Engine (Silently synced; no exact date displayed)
-    const LAUNCH_TARGET = new Date("2026-12-15T10:00:00+05:30").getTime();
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, LAUNCH_TARGET - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    function submitDemo(e) {
-      e.preventDefault();
-      const name = document.getElementById('demoName').value;
-      const prod = document.getElementById('demoProduct').value;
-      const msg = document.getElementById('demoMsg');
-      msg.style.display = 'block';
-      msg.textContent = `Thank you, ${name}! Your office demo request for ${prod} is registered. Our team will confirm your time slot shortly.`;
-    }
-    function submitHire(e) {
-      e.preventDefault();
-      const name = document.getElementById('hireName').value;
-      const msg = document.getElementById('hireMsg');
-      msg.style.display = 'block';
-      msg.textContent = `Thank you, ${name}! Your application for Digital Marketing & Growth Specialist has been received for immediate review.`;
-    }
-  </script>
+  </div>
+</footer>
 
 </body>
 </html>
